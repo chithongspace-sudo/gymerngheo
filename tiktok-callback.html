@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connecting TikTok - GymerNgheo Autopost</title>
+<style>body { font-family: system-ui, sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; line-height: 1.6; }</style>
+</head>
+<body>
+<h1>Connecting TikTok…</h1>
+<p id="msg">Handing the sign-in result to GymerNgheo Autopost on this computer.</p>
+<script>
+  // TikTok redirects here after "Login with TikTok". The code is passed straight to the tool running on the
+  // creator's own computer (127.0.0.1), which exchanges it for a token. Nothing is sent anywhere else.
+  var q = location.search;
+  if (/[?&](code|error)=/.test(q)) {
+    location.replace('http://127.0.0.1:5681/tiktok/callback' + q);
+  } else {
+    document.getElementById('msg').textContent = 'No sign-in result found.';
+  }
+</script>
+</body>
+</html>
